@@ -1,0 +1,76 @@
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 10;
+  width: var(--layout-sidebar-width);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-scale-15);
+  padding-top: var(--spacing-scale-25);
+  background: var(--surface-neutral-secondary);
+  border-right: 1px solid var(--border-neutral-secondary);
+}
+
+.logoLink {
+  border-radius: var(--radius-container-medium);
+}
+
+.logo {
+  position: relative;
+  display: block;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  border-radius: var(--radius-container-medium);
+  background: var(--surface-neutral-inverse);
+}
+
+/* Figma Group inset 25.61% 32.35% 24.88% 29.86% */
+.logoMark {
+  position: absolute;
+  top: 25.61%;
+  right: 32.35%;
+  bottom: 24.88%;
+  left: 29.86%;
+  width: auto;
+  height: auto;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-scale-15);
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-control-full);
+  transition: background-color 0.15s;
+}
+
+.navItem:hover,
+.active {
+  background: var(--surface-neutral-tertiary);
+}
+
+@media (max-width: 640px) {
+  .sidebar {
+    inset: 0 0 auto 0;
+    width: auto;
+    height: 56px;
+    flex-direction: row;
+    padding: 0 var(--spacing-scale-15);
+    border-right: 0;
+    border-bottom: 1px solid var(--border-neutral-secondary);
+  }
+
+  .nav {
+    flex-direction: row;
+  }
+}

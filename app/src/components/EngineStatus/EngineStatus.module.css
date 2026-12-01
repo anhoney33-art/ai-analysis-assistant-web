@@ -1,0 +1,22 @@
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+  color: var(--foreground-neutral-secondary);
+  white-space: nowrap;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-control-full);
+  flex-shrink: 0;
+}
+
+.on {
+  background: var(--surface-success-primary);
+}
+
+.off {
+  background: var(--foreground-neutral-tertiary);
+}

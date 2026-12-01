@@ -1,0 +1,91 @@
+.composer {
+  width: 100%;
+  height: 158px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* Figma Field/Composer: 패딩이 프레임 외곽 기준(stroke 미포함) → CSS border 1px 만큼 보정 */
+  padding: calc(var(--spacing-scale-20) - 1px) calc(var(--spacing-scale-20) - 1px)
+    calc(var(--spacing-scale-20) - 1px) calc(var(--spacing-scale-25) - 1px);
+  background: var(--surface-neutral-secondary);
+  border: 1px solid var(--border-neutral-primary);
+  border-radius: var(--radius-container-medium);
+  transition: border-color 0.15s;
+}
+
+.composer:focus-within {
+  border-color: var(--surface-brand-primary);
+}
+
+.disabled {
+  background: var(--surface-neutral-primary);
+  border-color: var(--border-neutral-secondary);
+}
+
+.topRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-scale-10);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 76px;
+  padding: 5px 0 0; /* 32px 행 안에서 21px 라인 수직 중앙 */
+  border: 0;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--foreground-neutral-primary);
+}
+
+.input::placeholder {
+  color: var(--foreground-neutral-secondary);
+}
+
+.input:disabled::placeholder {
+  color: var(--foreground-neutral-tertiary);
+}
+
+.bottomRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-scale-10);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+  min-width: 0;
+}
+
+.files {
+  color: var(--foreground-neutral-tertiary);
+  white-space: nowrap;
+}
+
+.send {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+}
+
+.count {
+  color: var(--foreground-neutral-tertiary);
+}
+
+/* 좁은 화면: 첨부 라벨은 시각적으로만 숨기고 접근 가능한 이름은 유지 */
+@media (max-width: 480px) {
+  .actions :global(.t-body-s) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}

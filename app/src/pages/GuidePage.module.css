@@ -1,0 +1,11 @@
+.title {
+  align-self: flex-start;
+}
+
+.subtext {
+  padding-top: var(--spacing-scale-15);
+}
+
+.action {
+  padding-top: var(--spacing-scale-25);
+}

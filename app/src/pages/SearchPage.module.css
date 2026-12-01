@@ -1,0 +1,131 @@
+.title {
+  align-self: flex-start;
+}
+
+.subtext {
+  padding-top: var(--spacing-scale-15);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-10);
+  padding-top: var(--spacing-scale-25);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Search Bar 9:493 */
+.searchBar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+  padding: var(--spacing-scale-10) var(--spacing-scale-10) var(--spacing-scale-10) var(--spacing-scale-20);
+  background: var(--surface-neutral-secondary);
+  /* W-02 (승인됨): Figma Search Bar 기본 상태 = 브랜드 보더 */
+  border: 1px solid var(--surface-brand-primary);
+  border-radius: var(--radius-container-medium);
+}
+
+.query {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--foreground-neutral-primary);
+}
+
+.input::placeholder {
+  color: var(--foreground-neutral-secondary);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+}
+
+.keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-scale-10);
+}
+
+/* Empty State 9:695 */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-scale-15);
+  padding: var(--spacing-scale-25) var(--spacing-scale-20);
+  background: var(--surface-neutral-secondary);
+  border: 1px solid var(--border-neutral-primary);
+  border-radius: var(--radius-container-medium);
+}
+
+.emptyIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-control-full);
+  background: var(--surface-neutral-tertiary);
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+  text-align: center;
+}
+
+.emptyTitle {
+  color: var(--foreground-neutral-primary);
+}
+
+.emptyDesc {
+  color: var(--foreground-neutral-tertiary);
+  white-space: pre-line;
+}
+
+.resultGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-scale-10);
+}
+
+@media (max-width: 768px) {
+  .resultGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 좁은 화면: 카테고리 필터를 유지하고 기간·검색 버튼을 다음 줄로 */
+@media (max-width: 560px) {
+  .searchBar {
+    flex-wrap: wrap;
+  }
+
+  .query {
+    flex-basis: 100%;
+  }
+
+  .actions {
+    margin-left: auto;
+  }
+}

@@ -1,0 +1,44 @@
+.app {
+  min-height: 100vh;
+  background: var(--surface-neutral-primary);
+}
+
+.systemControls {
+  position: fixed;
+  top: var(--spacing-scale-20);
+  right: 12px; /* Figma: 1440 - (1265 + 163) */
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: var(--layout-gap-system);
+}
+
+.main {
+  min-height: 100vh;
+  margin-left: var(--layout-sidebar-width);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 var(--spacing-scale-20);
+}
+
+.disclaimer {
+  color: var(--foreground-neutral-tertiary);
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .systemControls {
+    top: 14px;
+    right: var(--spacing-scale-15);
+  }
+
+  .systemControls > :first-child span:last-child {
+    display: none;
+  }
+
+  .main {
+    margin-left: 0;
+    padding-top: 56px;
+  }
+}

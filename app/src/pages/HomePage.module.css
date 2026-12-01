@@ -1,0 +1,20 @@
+.question {
+  align-self: flex-start;
+}
+
+.subtext {
+  padding-top: var(--layout-pt-subtext);
+}
+
+.cards {
+  padding-top: var(--layout-pt-cards);
+  gap: var(--layout-gap-card-home);
+}
+
+.refresh {
+  padding-top: var(--layout-pt-refresh);
+}
+
+.input {
+  padding-top: var(--layout-pt-input);
+}

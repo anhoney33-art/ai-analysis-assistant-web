@@ -1,0 +1,61 @@
+/* 화면 공통 — 중앙 756 컬럼, 세로 중앙 정렬 */
+.page {
+  width: 100%;
+  max-width: var(--layout-content-width);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* Figma 3개 화면의 (콘텐츠+Disclaimer) 묶음 중심 ≈ y528 → 72 + (1024-112)/2 = 528 */
+  padding: 72px 0 40px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+}
+
+.headingLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px; /* Figma Line 1 gap (raw) */
+}
+
+.headingPrimary {
+  color: var(--foreground-neutral-primary);
+}
+
+.subtext {
+  color: var(--foreground-neutral-tertiary);
+  white-space: pre-line;
+}
+
+.sectionLabel {
+  color: var(--foreground-neutral-secondary);
+}
+
+.cardRow {
+  display: flex;
+  gap: var(--spacing-scale-10);
+  width: 100%;
+}
+
+.disclaimerGap {
+  margin-top: var(--layout-gap-disclaimer);
+}
+
+@media (max-width: 768px) {
+  .cardRow {
+    flex-wrap: wrap;
+  }
+
+  .cardRow > * {
+    flex: 1 1 calc(50% - var(--spacing-scale-10));
+  }
+}

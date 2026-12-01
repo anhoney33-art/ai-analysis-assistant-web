@@ -1,0 +1,85 @@
+/* Figma Variables (Light) — 이름은 Figma 변수명과 동일하게 유지 */
+:root {
+  /* Surface */
+  --surface-neutral-primary: #f4f6f9;
+  --surface-neutral-secondary: #ffffff;
+  --surface-neutral-tertiary: #f1f4f8;
+  --surface-neutral-strong: #6a6e72;
+  --surface-neutral-inverse: #1a1a1a;
+  --surface-brand-primary: #5b3fe8;
+  --surface-success-primary: #2e7d51;
+
+  /* Foreground */
+  --foreground-neutral-primary: #1c1c1c;
+  --foreground-neutral-secondary: #6a6e72;
+  --foreground-neutral-tertiary: #a2a4a7;
+  --foreground-neutral-inverse: #ffffff;
+  --foreground-primary-gradation-heading-from: #121212;
+  --foreground-primary-gradation-heading-via: #241c52;
+  --foreground-primary-gradation-heading-to: #5733eb;
+  --foreground-primary-gradation-highlight-from: #a13d99;
+  --foreground-primary-gradation-highlight-to: #7042db;
+
+  /* Border */
+  --border-neutral-primary: #dae3ef;
+  --border-neutral-secondary: #eaeaea;
+  --border-neutral-strong: #c2cddd;
+
+  /* Icon */
+  --icon-neutral-secondary: #6a6e72;
+  --icon-neutral-inverse: #ffffff;
+  --icon-neutral-on-strong: #f1f4f8;
+
+  /* Spacing scale */
+  --spacing-scale-05: 5px;
+  --spacing-scale-10: 10px;
+  --spacing-scale-15: 15px;
+  --spacing-scale-20: 20px;
+  --spacing-scale-25: 25px;
+
+  /* Radius */
+  --radius-container-medium: 12px;
+  --radius-control-large: 14px;
+  --radius-control-full: 9999px;
+
+  /* Effect: Elevation/Raised/Small */
+  --elevation-raised-small: 0 1px 3px rgba(0, 0, 0, 0.22);
+
+  /* Layout 예외값 — Figma raw 값 (토큰 미연결) */
+  --layout-sidebar-width: 76px;          /* Sidebar 3:732 */
+  --layout-content-width: 756px;         /* Content 3:489 */
+  --layout-gap-card-home: 12px;          /* Prompt Cards Row 3:498 */
+  --layout-gap-system: 8px;              /* System Controls 3:509 */
+  --layout-pt-subtext: 16px;             /* Home Subtext 3:495 */
+  --layout-pt-refresh: 18px;             /* Home Refresh 3:503 */
+  --layout-pt-cards: 26px;               /* Home Prompt Cards 3:497 */
+  --layout-pt-input: 34px;               /* Input 3:505 */
+  --layout-gap-disclaimer: 55px;         /* Content bottom → Disclaimer (790-735) */
+
+  /* Chart (브랜드 컬러 opacity 단계, Figma 차트 슬라이스 값) */
+  --chart-opacity-1: 1;
+  --chart-opacity-2: 0.6;
+  --chart-opacity-3: 0.35;
+  --chart-opacity-4: 0.15;
+}
+
+/* Dark — Figma 미정의, 임시값. Figma Dark 모드 값 확정 시 교체 */
+[data-theme='dark'] {
+  --surface-neutral-primary: #121316;
+  --surface-neutral-secondary: #1b1d21;
+  --surface-neutral-tertiary: #26292e;
+  --surface-neutral-strong: #2a2f3a;
+  /* surface-neutral-inverse 유지: 로고 마크가 흰색 SVG */
+  --foreground-neutral-primary: #f1f4f8;
+  --foreground-neutral-secondary: #b4b8bd;
+  --foreground-neutral-tertiary: #7d8187;
+  --foreground-primary-gradation-heading-from: #f1f4f8;
+  --foreground-primary-gradation-heading-via: #c9c0ff;
+  --foreground-primary-gradation-heading-to: #8f7bff;
+  --foreground-primary-gradation-highlight-from: #e07ad6;
+  --foreground-primary-gradation-highlight-to: #a68bff;
+  --border-neutral-primary: #30343b;
+  --border-neutral-secondary: #2a2d33;
+  --border-neutral-strong: #454a53;
+  color-scheme: dark;
+}

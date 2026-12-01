@@ -1,0 +1,93 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-scale-05);
+  padding: 0 var(--spacing-scale-10);
+  border-radius: var(--radius-control-full);
+  border: 0; /* Figma: Outlined만 stroke(레이아웃 포함), 나머지는 stroke 없음 */
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: var(--foreground-neutral-secondary);
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    filter 0.15s;
+}
+
+.medium {
+  height: 32px;
+}
+
+.small {
+  height: 28px;
+}
+
+.iconOnly {
+  padding: 0;
+}
+
+.iconOnly.medium {
+  width: 32px;
+}
+
+.iconOnly.small {
+  width: 28px;
+}
+
+/* Main */
+.main {
+  background: var(--surface-brand-primary);
+  color: var(--foreground-neutral-inverse);
+}
+
+.main:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+/* Alternative */
+.alternative {
+  background: var(--surface-neutral-tertiary);
+}
+
+.alternative:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--border-neutral-primary);
+}
+
+/* Outlined */
+.outlined {
+  background: var(--surface-neutral-secondary);
+  border: 1px solid var(--border-neutral-primary);
+}
+
+.outlined:hover:not(:disabled) {
+  background: var(--surface-neutral-tertiary);
+}
+
+/* Ghost */
+.ghost {
+  background: transparent;
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--surface-neutral-tertiary);
+}
+
+/* Disabled (Figma State=Disabled) */
+.button:disabled {
+  color: var(--foreground-neutral-tertiary);
+}
+
+.main:disabled,
+.alternative:disabled {
+  background: var(--surface-neutral-primary);
+}
+
+.outlined:disabled {
+  background: var(--surface-neutral-primary);
+  border-color: var(--border-neutral-secondary);
+}
+
+.button:disabled img {
+  opacity: 0.5;
+}

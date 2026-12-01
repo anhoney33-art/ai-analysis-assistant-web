@@ -1,0 +1,16 @@
+# 의존성·빌드 산출물
+node_modules/
+dist/
+
+# 로컬 도구 설정 (PC별 경로 포함)
+.claude/
+
+# 환경 변수·로컬 설정
+.env
+.env.*
+*.local
+
+# 로그·OS 파일
+*.log
+.DS_Store
+Thumbs.db
