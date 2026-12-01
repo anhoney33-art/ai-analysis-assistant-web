@@ -8,6 +8,15 @@
 - 앱 위치: `app/` — React 19 + TypeScript + Vite 8 + react-router-dom 7
 - 실행: 루트에서 `npm --prefix app run dev` → http://localhost:5173
 
+## 배포
+| 대상 | 주소 | 방식 |
+|---|---|---|
+| GitHub Pages (공개) | https://anhoney33-art.github.io/ai-analysis-assistant-web/ | `main` push 시 `.github/workflows/deploy.yml`이 `npm run build -- --base /ai-analysis-assistant-web/` (`VITE_ROUTER=hash`) 후 `app/dist` 게시. Pages 게시 방식 = GitHub Actions |
+| claude.ai 비공개 페이지 | https://claude.ai/artifact/T4mzi4LKJSGYSh3AJHP3Ro | 해시 라우터 빌드를 단일 HTML로 합쳐 게시 |
+
+- 두 배포 모두 화면 이동은 `#/search`, `#/chat`, `#/guide` 형식 (하위 경로·새로고침 404 방지)
+- 로컬 개발·기본 빌드는 `BrowserRouter`(`/search`) 그대로
+
 ## 산출물
 | 경로 | 내용 |
 |---|---|

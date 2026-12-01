@@ -1,0 +1,59 @@
+# main 브랜치에 push하면 app/을 빌드해 GitHub Pages에 배포
+# 주소: https://anhoney33-art.github.io/ai-analysis-assistant-web/
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - run: npm ci
+
+      - run: npm run lint
+
+      # Pages는 하위 경로(/ai-analysis-assistant-web/)에서 서비스되고
+      # 경로 기반 새로고침 시 404가 나므로 해시 라우터로 빌드
+      - name: Build
+        run: npm run build -- --base /ai-analysis-assistant-web/
+        env:
+          VITE_ROUTER: hash
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
