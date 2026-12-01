@@ -55,7 +55,9 @@
     flex-wrap: wrap;
   }
 
-  .cardRow > * {
+  /* 클래스 2개로 특이도를 올려 PromptCard `.card {flex:1 1 0}`보다 항상 우선
+     (프로덕션 번들에서는 CSS 순서가 바뀌어 같은 특이도면 카드 규칙이 이김) */
+  .cardRow.cardRow > * {
     flex: 1 1 calc(50% - var(--spacing-scale-10));
   }
 }

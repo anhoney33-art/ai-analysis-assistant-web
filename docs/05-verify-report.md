@@ -261,6 +261,13 @@
 | W-04 | 대화를 sessionStorage(`chat-turns`)에 저장·복원 (탭 닫으면 삭제) | `pages/ChatPage.tsx` | 홈 카드 → 채팅 → 뒤로 → 앞으로: 대화 2턴 유지, 중복 0. 새로고침 후 유지, id 1~4 중복 없음 | Pass |
 | — | 회귀 | 전체 | `npm run build`·`lint` 통과, 픽셀 비교 §1 수치, 콘솔 오류 0 | Pass |
 
+### 10-1. 배포 중 추가 발견 (2026-12-01, claude.ai 비공개 페이지 게시 과정)
+
+| ID | 오류 | 원인 | 수정 | 재검증 |
+|---|---|---|---|---|
+| F-11 | **프로덕션 빌드**에서 ≤768px일 때 홈·검색 카드가 2열로 바뀌지 않고 4열로 눌림 (dev 서버에서는 정상이라 기존 검증에서 놓침) | `.cardRow > *`와 PromptCard `.card`의 특이도가 같아, 번들에서 CSS 순서가 바뀌면 카드 규칙이 이김 | `.cardRow.cardRow > *`로 특이도 상향 | 프로덕션 번들 375px: 카드 162px×2열, 768px: 320px×2열, 1440px 수치는 dev와 동일 → Pass |
+| — | 배포용 라우터 | claude.ai 페이지는 경로 기반 주소(`/search`)를 쓸 수 없음 | `VITE_ROUTER=hash`로 빌드하면 `HashRouter` 사용 (기본 빌드는 그대로 `BrowserRouter`) | `#/search`, `#/chat`, `#/guide` 이동·검색 동작 확인 → Pass |
+
 ※ `/guide` 화면은 Figma 시안이 없어 기존 토큰·컴포넌트로 만든 **임시 화면**이며 Figma 대조 대상이 아님(N/A). 시안이 나오면 교체 필요.
 
 ## 9. 증거 파일
